@@ -4,24 +4,24 @@ import { evaluateProduct } from '../src/evaluation/productEvaluator.js';
 import { calculateQualityMetrics } from '../src/evaluation/qualityMetrics.js';
 
 const expectedProduct = {
-  title: 'Notebook Lenovo IdeaPad 3',
-  price: 'R$ 3.499,00',
+  title: 'Lenovo IdeaPad 3 Laptop',
+  price: '$3,499.00',
   inStock: true,
 };
 
 test.describe('AI Quality Metrics', () => {
-  test('deve calcular corretamente as métricas de qualidade', () => {
+  test('should correctly calculate quality metrics', () => {
     const evaluations = [
       evaluateProduct(
         { ...expectedProduct },
         expectedProduct
       ),
       evaluateProduct(
-        { ...expectedProduct, price: 'R$ 3.799,00' },
+        { ...expectedProduct, price: '$3,799.00' },
         expectedProduct
       ),
       evaluateProduct(
-        { ...expectedProduct, title: 'Notebook Lenovo IdeaPad 5' },
+        { ...expectedProduct, title: 'Lenovo IdeaPad 5 Laptop' },
         expectedProduct
       ),
     ];
@@ -41,7 +41,7 @@ test.describe('AI Quality Metrics', () => {
     expect(metrics.fieldErrorRate).toBeCloseTo(22.22, 1);
   });
 
-  test('deve retornar zero para um conjunto vazio', () => {
+  test('should return zero for an empty set', () => {
     const metrics = calculateQualityMetrics([]);
 
     expect(metrics.totalProducts).toBe(0);

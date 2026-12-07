@@ -2,16 +2,16 @@
 import { test, expect } from '@playwright/test';
 import { getReportHistory } from '../src/evaluation/reportHistory.js';
 
-test('Deve carregar o histórico de execuções', async () => {
+test('should load execution history', async () => {
   const history = await getReportHistory();
 
   console.log('\n========== REPORT HISTORY ==========');
-  console.log(`Execuções encontradas: ${history.length}`);
+  console.log(`Executions found: ${history.length}`);
 
   history.forEach((report, index) => {
-    console.log(`\nExecução ${index + 1}`);
-    console.log(`Data: ${report.generatedAt}`);
-    console.log(`Modelo: ${report.model}`);
+    console.log(`\nExecution ${index + 1}`);
+    console.log(`Date: ${report.generatedAt}`);
+    console.log(`Model: ${report.model}`);
     console.log(`Accuracy: ${report.metrics.accuracy}%`);
     console.log(`Pass Rate: ${report.metrics.passRate}%`);
     console.log(`Tokens: ${report.tokenUsage.totalTokens}`);
@@ -22,7 +22,7 @@ test('Deve carregar o histórico de execuções', async () => {
   expect(history.length).toBeGreaterThan(0);
 });
 
-test('Deve organizar as execuções da mais antiga para a mais recente', async () => {
+test('should sort executions from oldest to latest', async () => {
   const history = await getReportHistory();
 
   const timestamps = history.map(

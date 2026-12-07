@@ -1,30 +1,30 @@
 
 import { test, expect } from '@playwright/test';
 
-test('deve identificar preço incorreto na resposta da IA', async () => {
-  // Ground Truth: valor verdadeiro da página
+test('should identify incorrect price in AI response', async () => {
+  // Ground Truth: actual value on the page
   const expectedProduct = {
-    title: 'Notebook Lenovo IdeaPad 3',
-    price: 'R$ 3.799,00',
+    title: 'Lenovo IdeaPad 3 Laptop',
+    price: '$3,799.00',
     inStock: true,
   };
 
-  // Simulação de resposta incorreta da IA
+  // Simulated incorrect AI response
   const aiOutput = {
-    title: 'Notebook Lenovo IdeaPad 3',
-    price: 'R$ 3.499,00',
+    title: 'Lenovo IdeaPad 3 Laptop',
+    price: '$3,499.00',
     inStock: true,
   };
 
-  // Avaliação de qualidade
+  // Quality evaluation
   expect(aiOutput.title).toBe(expectedProduct.title);
 
   expect(aiOutput.inStock).toBe(expectedProduct.inStock);
 
-  // O preço deve ser identificado como incorreto
+  // Price should be identified as incorrect
   expect(aiOutput.price).not.toBe(expectedProduct.price);
 
-  console.log('Nome: PASSOU');
-  console.log('Disponibilidade: PASSOU');
-  console.log('Preço incorreto identificado: PASSOU');
+  console.log('Title: PASSED');
+  console.log('Availability: PASSED');
+  console.log('Incorrect price identified: PASSED');
 });

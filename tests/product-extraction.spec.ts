@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-test('deve extrair informações do produto da página local', async ({ page }) => {
+test('should extract product information from the local page', async ({ page }) => {
   const productPage = pathToFileURL(
     resolve('test-data/product.html')
   ).href;
@@ -19,15 +19,15 @@ test('deve extrair informações do produto da página local', async ({ page }) 
   const product = {
     title: title.trim(),
     price: price.trim(),
-    inStock: availability.trim() === 'Em estoque',
+    inStock: availability.trim() === 'In stock',
   };
 
-  // Valida os dados extraídos
+  // Validate extracted data
   await expect(page.getByTestId('product')).toBeVisible();
-  expect(product.title).toBe('Notebook Lenovo IdeaPad 3');
-  expect(product.price).toBe('R$ 3.499,00');
+  expect(product.title).toBe('Lenovo IdeaPad 3 Laptop');
+  expect(product.price).toBe('$3,499.00');
   expect(product.inStock).toBe(true);
 
-  console.log('\nProduto extraído pelo Playwright:');
+  console.log('\nProduct extracted by Playwright:');
   console.log(JSON.stringify(product, null, 2));
 });

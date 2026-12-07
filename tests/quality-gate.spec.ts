@@ -21,7 +21,7 @@ const createMetrics = (
   fieldErrorRate,
 });
 
-test('Deve aprovar quando todas as métricas atendem aos critérios', () => {
+test('should approve when all metrics meet the criteria', () => {
   const metrics = createMetrics(100, 100, 0);
 
   const result = evaluateQualityGate(metrics);
@@ -31,7 +31,7 @@ test('Deve aprovar quando todas as métricas atendem aos critérios', () => {
   expect(result.failures).toHaveLength(0);
 });
 
-test('Deve reprovar quando a Accuracy está abaixo de 95%', () => {
+test('should reject when Accuracy is below 95%', () => {
   const metrics = createMetrics(90, 100, 0);
 
   const result = evaluateQualityGate(metrics);
@@ -39,11 +39,11 @@ test('Deve reprovar quando a Accuracy está abaixo de 95%', () => {
   expect(result.status).toBe('REJECTED');
   expect(result.checks.accuracy).toBe(false);
   expect(result.failures).toContain(
-    'Accuracy abaixo do mínimo de 95%'
+    'Accuracy below minimum of 95%'
   );
 });
 
-test('Deve reprovar quando o Pass Rate está abaixo de 95%', () => {
+test('should reject when Pass Rate is below 95%', () => {
   const metrics = createMetrics(100, 90, 0);
 
   const result = evaluateQualityGate(metrics);
@@ -51,11 +51,11 @@ test('Deve reprovar quando o Pass Rate está abaixo de 95%', () => {
   expect(result.status).toBe('REJECTED');
   expect(result.checks.passRate).toBe(false);
   expect(result.failures).toContain(
-    'Pass Rate abaixo do mínimo de 95%'
+    'Pass Rate below minimum of 95%'
   );
 });
 
-test('Deve reprovar quando o Field Error Rate supera 5%', () => {
+test('should reject when Field Error Rate exceeds 5%', () => {
   const metrics = createMetrics(100, 100, 10);
 
   const result = evaluateQualityGate(metrics);
@@ -63,11 +63,11 @@ test('Deve reprovar quando o Field Error Rate supera 5%', () => {
   expect(result.status).toBe('REJECTED');
   expect(result.checks.fieldErrorRate).toBe(false);
   expect(result.failures).toContain(
-    'Field Error Rate acima do máximo de 5%'
+    'Field Error Rate above maximum of 5%'
   );
 });
 
-test('Deve aprovar quando as métricas estão exatamente nos limites', () => {
+test('should approve when metrics are exactly at the thresholds', () => {
   const metrics = createMetrics(95, 95, 5);
 
   const result = evaluateQualityGate(metrics);

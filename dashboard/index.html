@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -199,9 +199,9 @@
     <header>
       <div>
         <h1>AI Quality Sentinel</h1>
-        <p class="subtitle">Monitoramento da qualidade das extrações com IA</p>
+        <p class="subtitle">AI extraction quality monitoring</p>
       </div>
-      <span class="status">● Dashboard local</span>
+      <span class="status">● Local dashboard</span>
     </header>
 
     <section class="grid">
@@ -221,7 +221,7 @@
       </article>
 
       <article class="card">
-        <div class="card-label">Total de Tokens</div>
+        <div class="card-label">Total Tokens</div>
         <div class="card-value" id="tokens">--</div>
       </article>
 
@@ -229,20 +229,20 @@
         <div class="card-label">Quality Gate</div>
         <div class="card-value" id="qualityGate">--</div>
         <div class="card-label" id="qualityGateDescription">
-          Aguardando avaliação
+          Awaiting evaluation
         </div>
       </article>
     </section>
 
     <section class="panels">
       <article class="panel">
-        <h2>Evolução da Accuracy</h2>
-        <div id="chart" class="empty">Carregando gráfico...</div>
+        <h2>Accuracy Trend</h2>
+        <div id="chart" class="empty">Loading chart...</div>
       </article>
 
       <article class="panel">
-        <h2>Comparação entre execuções</h2>
-        <div id="comparison" class="empty">Carregando comparação...</div>
+        <h2>Execution Comparison</h2>
+        <div id="comparison" class="empty">Loading comparison...</div>
       </article>
     </section>
 
@@ -268,14 +268,14 @@
     </section>
 
     <section class="panel">
-      <h2>Histórico de execuções</h2>
+      <h2>Execution History</h2>
 
       <div style="overflow-x: auto">
         <table>
           <thead>
             <tr>
-              <th>Data</th>
-              <th>Modelo</th>
+              <th>Date</th>
+              <th>Model</th>
               <th>Accuracy</th>
               <th>Pass Rate</th>
               <th>Tokens</th>
@@ -284,27 +284,27 @@
           </thead>
           <tbody id="history">
             <tr>
-              <td colspan="6">Carregando histórico...</td>
+              <td colspan="6">Loading history...</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <footer id="updatedAt">Carregando dados...</footer>
+    <footer id="updatedAt">Loading data...</footer>
   </main>
 
   <script>
     const formatPercent = (value) => `${value.toFixed(2)}%`;
 
     const formatDate = (value) =>
-      new Date(value).toLocaleString('pt-BR');
+      new Date(value).toLocaleString('en-US');
 
     function renderChart(history) {
       const container = document.getElementById('chart');
 
       if (history.length === 0) {
-        container.textContent = 'Nenhuma execução encontrada.';
+        container.textContent = 'No executions found.';
         return;
       }
 
@@ -354,14 +354,14 @@
 
       container.innerHTML = `
         <svg viewBox="0 0 ${width} ${height}" role="img"
-          aria-label="Gráfico de evolução da accuracy">
+          aria-label="Accuracy trend chart">
           ${horizontalLines}
           <path d="${line}" class="chart-line" />
           ${circles}
           <text x="${left}" y="${height - 8}"
-            class="chart-label">Mais antigas</text>
+            class="chart-label">Oldest</text>
           <text x="${width - right}" y="${height - 8}"
-            text-anchor="end" class="chart-label">Mais recentes</text>
+            text-anchor="end" class="chart-label">Latest</text>
         </svg>
       `;
     }
@@ -371,7 +371,7 @@
 
       if (!comparison) {
         container.textContent =
-          'São necessárias pelo menos duas execuções para comparar.';
+          'At least two executions are required for comparison.';
         return;
       }
 
@@ -397,7 +397,7 @@
       container.innerHTML = `
         ${rows}
         <div class="comparison-item">
-          <span>Consumo de tokens</span>
+          <span>Token usage</span>
           <strong>${tokenTrend}</strong>
         </div>
         <p class="muted">
@@ -437,7 +437,7 @@
 
         if (!response.ok) {
           throw new Error(
-            `Erro HTTP ${response.status}: não foi possível carregar data.json.`
+            `HTTP error ${response.status}: unable to load data.json.`
           );
         }
 
@@ -445,7 +445,7 @@
 
         if (!data || !Array.isArray(data.history) || data.history.length === 0) {
           throw new Error(
-            'O arquivo data.json não contém um histórico válido.'
+            'The data.json file does not contain a valid history.'
           );
         }
 
@@ -454,14 +454,14 @@
 
         if (!latest.metrics || !latest.tokenUsage) {
           throw new Error(
-            'Os dados da última execução estão incompletos.'
+            'The latest execution data is incomplete.'
           );
         }
 
         const metrics = latest.metrics;
         const gate = latest.qualityGate;
 
-        // Remove o aviso anterior quando uma atualização é bem-sucedida.
+        // Remove the previous warning when an update succeeds.
         const previousError = document.getElementById('dashboardError');
 
         if (previousError) {
@@ -481,8 +481,8 @@
             : 'card-value red';
 
           gateDescription.textContent = gate.passed
-            ? 'Todos os critérios atendidos'
-            : `${gate.failures.length} critério(s) não atendido(s)`;
+            ? 'All criteria met'
+            : `${gate.failures.length} check(s) failed`;
 
           const checks = [
             ['gateAccuracy', gate.checks.accuracy],
@@ -501,13 +501,13 @@
               `<p class="red">⚠ ${failure}</p>`
             ).join('');
         } else {
-          gateElement.textContent = 'N/D';
+          gateElement.textContent = 'N/A';
           gateDescription.textContent =
-            'Esta execução não possui Quality Gate registrado';
+            'This execution has no recorded Quality Gate';
 
           ['gateAccuracy', 'gatePassRate', 'gateErrorRate']
             .forEach((id) => {
-              document.getElementById(id).textContent = 'N/D';
+              document.getElementById(id).textContent = 'N/A';
             });
 
           document.getElementById('gateFailures').textContent = '';
@@ -523,7 +523,7 @@
           formatPercent(metrics.fieldErrorRate);
 
         document.getElementById('tokens').textContent =
-          latest.tokenUsage.totalTokens ?? 'N/D';
+          latest.tokenUsage.totalTokens ?? 'N/A';
 
         renderChart(history);
         renderComparison(data.comparison);
@@ -531,7 +531,7 @@
         document.getElementById('history').innerHTML =
           history.slice().reverse().map((report) => {
             const reportGate = report.qualityGate;
-            const gateStatus = reportGate?.status ?? 'N/D';
+            const gateStatus = reportGate?.status ?? 'N/A';
             const gateClass = reportGate
               ? (reportGate.passed ? 'green' : 'red')
               : '';
@@ -542,7 +542,7 @@
                 <td>${report.model}</td>
                 <td>${formatPercent(report.metrics.accuracy)}</td>
                 <td>${formatPercent(report.metrics.passRate)}</td>
-                <td>${report.tokenUsage.totalTokens ?? 'N/D'}</td>
+                <td>${report.tokenUsage.totalTokens ?? 'N/A'}</td>
                 <td>
                   <strong class="${gateClass}">${gateStatus}</strong>
                 </td>
@@ -551,26 +551,26 @@
           }).join('');
 
         updatedAt.textContent =
-          `Dados gerados em ${formatDate(data.generatedAt)}`;
+          `Data generated at ${formatDate(data.generatedAt)}`;
 
       } catch (error) {
-        console.error('Erro ao carregar dashboard:', error);
+        console.error('Error loading dashboard:', error);
 
         const message = error instanceof SyntaxError
-          ? 'O arquivo data.json contém um JSON inválido.'
+          ? 'The data.json file contains invalid JSON.'
           : error.message ||
-            'Ocorreu um erro inesperado ao carregar os dados.';
+            'An unexpected error occurred while loading the data.';
 
         showDashboardError(message);
-        chart.textContent = 'Não foi possível apresentar o gráfico.';
-        updatedAt.textContent = 'Falha ao atualizar os dados.';
+        chart.textContent = 'Unable to display the chart.';
+        updatedAt.textContent = 'Failed to update data.';
       }
     }
 
-    // Primeira atualização ao abrir o dashboard
+    // Initial update when opening the dashboard
     loadDashboard();
 
-    // Atualização automática a cada 5 segundos
+    // Automatic refresh every 5 seconds
     setInterval(() => {
       loadDashboard();
     }, 5000);

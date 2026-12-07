@@ -31,15 +31,15 @@ for (const scenario of dataset.scenarios) {
     );
 
     console.log(`\n${scenario.id}:`);
-    console.log(`Avaliação aprovada: ${evaluation.passed}`);
-    console.log(`Diferenças:`, evaluation.differences);
+    console.log(`Evaluation passed: ${evaluation.passed}`);
+    console.log('Differences:', evaluation.differences);
 
     if (evaluation.errors.length > 0) {
-      console.log('Erros identificados:', evaluation.errors);
+      console.log('Identified errors:', evaluation.errors);
     }
 
-    // TC001 deve estar correto.
-    // Os demais cenários simulam divergências conhecidas.
+    // TC001 must pass.
+    // The other scenarios simulate known mismatches.
     const shouldPass = scenario.id === 'TC001';
 
     expect(evaluation.passed).toBe(shouldPass);

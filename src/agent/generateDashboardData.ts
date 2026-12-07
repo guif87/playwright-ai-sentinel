@@ -6,7 +6,7 @@ import { getReportHistory } from '../evaluation/reportHistory.js';
 import { compareReports } from '../evaluation/reportComparator.js';
 
 export async function generateDashboardData(): Promise<void> {
-  console.log('\nPreparando dados do dashboard...');
+  console.log('\nPreparing dashboard data...');
 
   const history = await getReportHistory();
   const comparison = compareReports(history);
@@ -28,8 +28,8 @@ export async function generateDashboardData(): Promise<void> {
     'utf-8'
   );
 
-  console.log('\nDados do dashboard gerados com sucesso!');
-  console.log(`Execuções encontradas: ${history.length}`);
-  console.log('Arquivo: dashboard/data.json');
+  console.log('\nDashboard data generated successfully!');
+  console.log(`Executions found: ${history.length}`);
+  console.log('File: dashboard/data.json');
 }
 

@@ -6,22 +6,22 @@ import { generateText } from 'ai';
 
 async function testGemini() {
   try {
-    console.log('Conectando ao Google Gemini...');
+    console.log('Connecting to Google Gemini...');
 
     const result = await generateText({
       model: google('gemini-3.6-flash'),
-      prompt: 'Explique em português, em três frases, o que é automação de testes com Playwright.',
+      prompt: 'Explain in English, in three sentences, what test automation with Playwright is.',
     });
 
-    console.log('\nResposta do Gemini:');
+    console.log('\nGemini response:');
     console.log(result.text);
 
-    console.log('\nTokens utilizados:');
+    console.log('\nTokens used:');
     console.log(result.usage);
 
-    console.log('\nConexão realizada com sucesso!');
+    console.log('\nConnection established successfully!');
   } catch (error) {
-    console.error('\nErro ao conectar com Gemini:');
+    console.error('\nError connecting to Gemini:');
     console.error(error);
     process.exitCode = 1;
   }

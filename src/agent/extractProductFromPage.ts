@@ -23,7 +23,7 @@ const productSchema = z.object({
 });
 
 async function extractProductFromPage(): Promise<void> {
-  console.log('Iniciando Playwright + Gemini...');
+  console.log('Starting Playwright + Gemini...');
 
   const browser = await chromium.launch({ headless: true });
 
@@ -36,14 +36,14 @@ async function extractProductFromPage(): Promise<void> {
 
     await page.goto(productPage);
 
-    console.log('Página acessada com sucesso.');
+    console.log('Page loaded successfully.');
 
     const pageContent = await page.locator('main').innerText();
 
-    console.log('\nConteúdo extraído pelo Playwright:');
+    console.log('\nContent extracted by Playwright:');
     console.log(pageContent);
 
-    console.log('\nEnviando conteúdo ao Gemini...');
+    console.log('\nSending content to Gemini...');
 
     const result = await generateText({
       model: google('gemini-3.6-flash'),
@@ -53,35 +53,35 @@ async function extractProductFromPage(): Promise<void> {
       }),
 
       prompt: `
-        Extraia as informações do produto abaixo.
+        Extract the product information below.
 
-        Retorne:
-        - title: nome do produto
-        - price: preço apresentado
-        - inStock: disponibilidade como boolean
-        - confidenceScore: confiança da extração entre 0 e 1
+        Return:
+        - title: product name
+        - price: displayed price
+        - inStock: availability as a boolean
+        - confidenceScore: extraction confidence between 0 and 1
 
-        Não invente informações.
-        Use somente o conteúdo fornecido.
+        Do not invent information.
+        Use only the provided content.
 
-        Conteúdo da página:
+        Page content:
         ${pageContent}
       `,
 
       abortSignal: AbortSignal.timeout(90000),
     });
 
-    console.log('\nProduto identificado pelo Gemini:');
+    console.log('\nProduct identified by Gemini:');
     console.log(JSON.stringify(result.output, null, 2));
 
     // Ground Truth
     const expectedProduct = {
-      title: 'Notebook Lenovo IdeaPad 3',
-      price: 'R$ 3.499,00',
+      title: 'Lenovo IdeaPad 3 Laptop',
+      price: '$3,499.00',
       inStock: true,
     };
 
-    // Avaliação da resposta do Gemini
+    // Evaluate Gemini response
     const evaluation = evaluateProduct(
       {
         title: result.output.title,
@@ -91,13 +91,13 @@ async function extractProductFromPage(): Promise<void> {
       expectedProduct
     );
 
-    // Cálculo das métricas
+    // Calculate metrics
     const metrics = calculateQualityMetrics([evaluation]);
 
-    // Avaliação do Quality Gate
+    // Evaluate Quality Gate
     const qualityGate = evaluateQualityGate(metrics);
     
-    // Montagem do relatório
+    // Build report
     const generatedAt = new Date().toISOString();
 
     const report = {
@@ -110,70 +110,70 @@ async function extractProductFromPage(): Promise<void> {
       tokenUsage: result.usage,
     };
 
-    // Preparando o nome único para cada execução
+    // Prepare a unique filename for each execution
     const timestampForFile = generatedAt.replace(/[:.]/g, '-');
 
     const reportFileName = `execution-${timestampForFile}.json`;
 
-    // Garantindo que a pasta reports exista
+    // Ensure the reports directory exists
     await mkdir(resolve('reports'), { recursive: true });
 
-    // Salvando o histórico da execução
+    // Save execution history
     await writeFile(
       resolve('reports', reportFileName),
       JSON.stringify(report, null, 2),
       'utf-8'
     );
 
-    // Atualizando o relatório mais recente
+    // Update the latest report
     await writeFile(
       resolve('reports', 'ai-quality-report.json'),
       JSON.stringify(report, null, 2),
       'utf-8'
     );
 
-    console.log('\nRelatórios salvos com sucesso:');
-    console.log(`- Histórico: reports/${reportFileName}`);
-    console.log('- Última execução: reports/ai-quality-report.json');
+    console.log('\nReports saved successfully:');
+    console.log(`- History: reports/${reportFileName}`);
+    console.log('- Latest execution: reports/ai-quality-report.json');
 
-    // Atualizando os dados do dashboard
+    // Update dashboard data
     await generateDashboardData();
 
-    console.log('- Dashboard atualizado: dashboard/data.json');
+    console.log('- Dashboard updated: dashboard/data.json');
 
-    // Relatório no terminal
+    // Terminal report
     console.log('\n========== AI QUALITY REPORT ==========');
 
-    console.log('\nAvaliação do produto:');
-    console.log(`Status: ${evaluation.passed ? 'APROVADO' : 'REPROVADO'}`);
-    console.log('Diferenças:', evaluation.differences);
+    console.log('\nProduct evaluation:');
+    console.log(`Status: ${evaluation.passed ? 'PASSED' : 'FAILED'}`);
+    console.log('Differences:', evaluation.differences);
 
     if (evaluation.errors.length > 0) {
-      console.log('\nErros identificados:');
+      console.log('\nIdentified errors:');
       evaluation.errors.forEach((error) => console.log(`- ${error}`));
     }
 
-    console.log('\nMétricas de qualidade:');
-    console.log(`Produtos avaliados: ${metrics.totalProducts}`);
-    console.log(`Produtos aprovados: ${metrics.passedProducts}`);
-    console.log(`Produtos reprovados: ${metrics.failedProducts}`);
-    console.log(`Campos corretos: ${metrics.correctFields}`);
-    console.log(`Campos incorretos: ${metrics.incorrectFields}`);
+    console.log('\nQuality metrics:');
+    console.log(`Evaluated products: ${metrics.totalProducts}`);
+    console.log(`Passed products: ${metrics.passedProducts}`);
+    console.log(`Failed products: ${metrics.failedProducts}`);
+    console.log(`Correct fields: ${metrics.correctFields}`);
+    console.log(`Incorrect fields: ${metrics.incorrectFields}`);
     console.log(`Accuracy: ${metrics.accuracy.toFixed(2)}%`);
     console.log(`Pass Rate: ${metrics.passRate.toFixed(2)}%`);
     console.log(`Field Error Rate: ${metrics.fieldErrorRate.toFixed(2)}%`);
 
-    console.log('\nConsumo de tokens:');
+    console.log('\nToken usage:');
     console.log(result.usage);
 
     console.log('\n=======================================');
 
     console.log('\n========== QUALITY GATE ==========');
     console.log(`Status: ${qualityGate.status}`);
-    console.log('Critérios:', qualityGate.checks);
+    console.log('Checks:', qualityGate.checks);
 
     if (qualityGate.failures.length > 0) {
-      console.log('\nCritérios não atendidos:');
+      console.log('\nUnmet checks:');
 
       qualityGate.failures.forEach((failure) => {
         console.log(`- ${failure}`);
@@ -183,16 +183,16 @@ async function extractProductFromPage(): Promise<void> {
     console.log('==================================');
 
     if (!qualityGate.passed) {
-      throw new Error('QUALITY GATE REPROVADO.');
+      throw new Error('QUALITY GATE REJECTED.');
     }
 
-    console.log('\nFluxo completo executado com sucesso!');
+    console.log('\nFull workflow completed successfully!');
   } finally {
     await browser.close();
   }
 }
 
 extractProductFromPage().catch((error: unknown) => {
-  console.error('\nErro no processo:', error);
+  console.error('\nProcess error:', error);
   process.exitCode = 1;
 });

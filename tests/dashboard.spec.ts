@@ -1,12 +1,12 @@
 
 import { test, expect } from '@playwright/test';
 
-test.describe('Dashboard AI Quality Sentinel', () => {
+test.describe('AI Quality Sentinel Dashboard', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('http://localhost:8000');
   });
 
-  test('deve carregar o dashboard', async ({ page }) => {
+  test('should load the dashboard', async ({ page }) => {
     await expect(
       page.getByRole('heading', { name: 'AI Quality Sentinel' })
     ).toBeVisible();
@@ -14,25 +14,25 @@ test.describe('Dashboard AI Quality Sentinel', () => {
     await expect(page.locator('#accuracy')).toHaveText('100.00%');
   });
 
-  test('deve apresentar as seis colunas do histórico', async ({ page }) => {
+  test('should display the six history columns', async ({ page }) => {
     const headers = page.locator('table thead th');
 
     await expect(headers).toHaveCount(6);
     await expect(headers.last()).toHaveText('Quality Gate');
   });
 
-  test('deve apresentar os status do Quality Gate no histórico', async ({ page }) => {
+  test('should display Quality Gate statuses in history', async ({ page }) => {
     const history = page.locator('#history');
 
     await expect(history).toContainText('APPROVED');
-    await expect(history).toContainText('N/D');
+    await expect(history).toContainText('N/A');
 
     await expect(
       history.locator('strong.green')
     ).toContainText('APPROVED');
   });
 
-  test('deve exibir REJECTED quando o Quality Gate falhar', async ({ page }) => {
+  test('should display REJECTED when Quality Gate fails', async ({ page }) => {
     await page.route('**/data.json*', async (route) => {
       await route.fulfill({
         status: 200,
@@ -61,9 +61,9 @@ test.describe('Dashboard AI Quality Sentinel', () => {
                   fieldErrorRate: false,
                 },
                 failures: [
-                  'Accuracy abaixo do mínimo de 95%',
-                  'Pass Rate abaixo do mínimo de 95%',
-                  'Field Error Rate acima do máximo de 5%',
+                  'Accuracy below minimum of 95%',
+                  'Pass Rate below minimum of 95%',
+                  'Field Error Rate above maximum of 5%',
                 ],
               },
               tokenUsage: {
@@ -85,11 +85,11 @@ test.describe('Dashboard AI Quality Sentinel', () => {
     await expect(page.locator('#gateErrorRate')).toHaveText('FAIL');
 
     await expect(page.locator('#gateFailures')).toContainText(
-      'Accuracy abaixo do mínimo de 95%'
+      'Accuracy below minimum of 95%'
     );
   });
 
-  test('deve tratar um JSON incompleto sem interromper o dashboard', async ({ page }) => {
+  test('should handle incomplete JSON without breaking the dashboard', async ({ page }) => {
     await page.route('**/data.json*', async (route) => {
       await route.fulfill({
         status: 200,
@@ -106,10 +106,10 @@ test.describe('Dashboard AI Quality Sentinel', () => {
 
     await expect(page.locator('#accuracy')).toBeVisible();
 
-    await expect(page.locator('#dashboardError')).toContainText('O arquivo data.json não contém um histórico válido.');
+    await expect(page.locator('#dashboardError')).toContainText('The data.json file does not contain a valid history.');
   });
 
-  test('deve tratar erro HTTP 500 ao carregar data.json', async ({ page }) => {
+  test('should handle HTTP 500 error when loading data.json', async ({ page }) => {
     await page.route('**/data.json*', async (route) => {
       await route.fulfill({
         status: 500,
@@ -128,6 +128,6 @@ test.describe('Dashboard AI Quality Sentinel', () => {
 
     await expect(page.locator('#accuracy')).toBeVisible();
 
-    await expect(page.locator('#dashboardError')).toContainText('Erro HTTP 500: não foi possível carregar data.json.');
+    await expect(page.locator('#dashboardError')).toContainText('HTTP error 500: unable to load data.json.');
   });
 });

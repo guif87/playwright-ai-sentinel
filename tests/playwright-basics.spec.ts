@@ -1,7 +1,7 @@
 
 import { test, expect } from '@playwright/test';
 
-test('deve acessar a página de exemplo do Playwright', async ({ page }) => {
+test('should access the Playwright example page', async ({ page }) => {
   await page.goto('https://playwright.dev/');
 
   await expect(page).toHaveTitle(/Playwright/);
@@ -10,5 +10,5 @@ test('deve acessar a página de exemplo do Playwright', async ({ page }) => {
     page.getByRole('link', { name: 'Get started' })
   ).toBeVisible();
 
-  console.log('Título da página:', await page.title());
+  console.log('Page title:', await page.title());
 });

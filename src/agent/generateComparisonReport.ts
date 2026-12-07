@@ -7,29 +7,29 @@ async function generateComparisonReport(): Promise<void> {
 
   const history = await getReportHistory();
 
-  console.log(`\nExecuções encontradas: ${history.length}`);
+  console.log(`\nExecutions found: ${history.length}`);
 
   const comparison = compareReports(history);
 
   if (!comparison) {
     console.log(
-      '\nHistórico insuficiente. São necessárias pelo menos duas execuções.'
+      '\nInsufficient history. At least two executions are required.'
     );
     return;
   }
 
-  console.log('\nExecução anterior:');
+  console.log('\nPrevious execution:');
   console.log(comparison.previousExecution);
 
-  console.log('\nExecução mais recente:');
+  console.log('\nLatest execution:');
   console.log(comparison.currentExecution);
 
-  console.log('\nCOMPARAÇÃO DAS MÉTRICAS');
+  console.log('\nMETRICS COMPARISON');
 
   console.log(
-    '\nMétrica'.padEnd(22) +
-    'Anterior'.padStart(12) +
-    'Atual'.padStart(12) +
+    '\nMetric'.padEnd(22) +
+    'Previous'.padStart(12) +
+    'Current'.padStart(12) +
     'Status'.padStart(18)
   );
 
@@ -47,11 +47,11 @@ async function generateComparisonReport(): Promise<void> {
 
   const tokens = comparison.tokenUsage;
 
-  console.log('\nCONSUMO DE TOKENS');
-  console.log(`Anterior: ${tokens.previousValue}`);
-  console.log(`Atual: ${tokens.currentValue}`);
-  console.log(`Variação: ${tokens.difference > 0 ? '+' : ''}${tokens.difference}`);
-  console.log(`Tendência: ${tokens.trend.toUpperCase()}`);
+  console.log('\nTOKEN USAGE');
+  console.log(`Previous: ${tokens.previousValue}`);
+  console.log(`Current: ${tokens.currentValue}`);
+  console.log(`Change: ${tokens.difference > 0 ? '+' : ''}${tokens.difference}`);
+  console.log(`Trend: ${tokens.trend.toUpperCase()}`);
 
   const statuses = comparison.comparisons.map(
     (item) => item.status
@@ -60,22 +60,22 @@ async function generateComparisonReport(): Promise<void> {
   const hasImprovement = statuses.includes('improvement');
   const hasRegression = statuses.includes('regression');
 
-  console.log('\nRESUMO DA QUALIDADE');
+  console.log('\nQUALITY SUMMARY');
 
   if (hasImprovement && hasRegression) {
-    console.log('Resultado misto: existem melhorias e regressões.');
+    console.log('Mixed result: there are both improvements and regressions.');
   } else if (hasImprovement) {
-    console.log('Melhoria identificada nas métricas de qualidade.');
+    console.log('Improvement identified in quality metrics.');
   } else if (hasRegression) {
-    console.log('Regressão identificada nas métricas de qualidade.');
+    console.log('Regression identified in quality metrics.');
   } else {
-    console.log('Qualidade estável entre as execuções.');
+    console.log('Quality is stable across executions.');
   }
 
   console.log('\n==========================================');
 }
 
 generateComparisonReport().catch((error: unknown) => {
-  console.error('\nErro ao gerar relatório comparativo:', error);
+  console.error('\nError generating comparison report:', error);
   process.exitCode = 1;
 });

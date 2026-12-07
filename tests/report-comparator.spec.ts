@@ -31,7 +31,7 @@ const createReport = (
   },
 });
 
-test('Deve identificar melhorias entre execuções', () => {
+test('should identify improvements across executions', () => {
   const history = [
     createReport('2026-12-07T10:00:00.000Z', 90, 80, 10, 500),
     createReport('2026-12-07T11:00:00.000Z', 100, 100, 0, 600),
@@ -49,7 +49,7 @@ test('Deve identificar melhorias entre execuções', () => {
   expect(comparison?.tokenUsage.difference).toBe(100);
 });
 
-test('Deve identificar regressões entre execuções', () => {
+test('should identify regressions across executions', () => {
   const history = [
     createReport('2026-12-07T10:00:00.000Z', 100, 100, 0, 500),
     createReport('2026-12-07T11:00:00.000Z', 80, 70, 20, 450),
@@ -67,7 +67,7 @@ test('Deve identificar regressões entre execuções', () => {
   expect(comparison?.tokenUsage.difference).toBe(-50);
 });
 
-test('Deve identificar estabilidade entre execuções', () => {
+test('should identify stability across executions', () => {
   const history = [
     createReport('2026-12-07T10:00:00.000Z', 100, 100, 0, 500),
     createReport('2026-12-07T11:00:00.000Z', 100, 100, 0, 500),
@@ -84,7 +84,7 @@ test('Deve identificar estabilidade entre execuções', () => {
   expect(comparison?.tokenUsage.trend).toBe('stable');
 });
 
-test('Deve identificar resultados mistos entre métricas', () => {
+test('should identify mixed results across metrics', () => {
   const history = [
     createReport('2026-12-07T10:00:00.000Z', 90, 100, 5, 500),
     createReport('2026-12-07T11:00:00.000Z', 100, 90, 5, 500),
@@ -99,7 +99,7 @@ test('Deve identificar resultados mistos entre métricas', () => {
   expect(comparison?.comparisons[2].status).toBe('stable');
 });
 
-test('Não deve comparar quando existe apenas uma execução', () => {
+test('should not compare when only one execution exists', () => {
   const history = [
     createReport('2026-12-07T10:00:00.000Z', 100, 100, 0, 500),
   ];

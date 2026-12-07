@@ -34,19 +34,19 @@ export function evaluateQualityGate(
 
   if (!checks.accuracy) {
     failures.push(
-      `Accuracy abaixo do mínimo de ${QUALITY_THRESHOLDS.accuracy}%`
+      `Accuracy below minimum of ${QUALITY_THRESHOLDS.accuracy}%`
     );
   }
 
   if (!checks.passRate) {
     failures.push(
-      `Pass Rate abaixo do mínimo de ${QUALITY_THRESHOLDS.passRate}%`
+      `Pass Rate below minimum of ${QUALITY_THRESHOLDS.passRate}%`
     );
   }
 
   if (!checks.fieldErrorRate) {
     failures.push(
-      `Field Error Rate acima do máximo de ${QUALITY_THRESHOLDS.fieldErrorRate}%`
+      `Field Error Rate above maximum of ${QUALITY_THRESHOLDS.fieldErrorRate}%`
     );
   }
 

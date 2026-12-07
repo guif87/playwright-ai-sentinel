@@ -5,71 +5,71 @@
   "scenarios": [
     {
       "id": "TC001",
-      "description": "Extração correta de produto",
+      "description": "Correct product extraction",
       "input": {
-        "title": "Notebook Lenovo IdeaPad 3",
-        "price": "R$ 3.499,00",
+        "title": "Lenovo IdeaPad 3 Laptop",
+        "price": "$3,499.00",
         "inStock": true
       },
       "expected": {
-        "title": "Notebook Lenovo IdeaPad 3",
-        "price": "R$ 3.499,00",
+        "title": "Lenovo IdeaPad 3 Laptop",
+        "price": "$3,499.00",
         "inStock": true
       }
     },
     {
       "id": "TC002",
-      "description": "Identificação de preço incorreto",
+      "description": "Incorrect price identification",
       "input": {
-        "title": "Notebook Lenovo IdeaPad 3",
-        "price": "R$ 3.499,00",
+        "title": "Lenovo IdeaPad 3 Laptop",
+        "price": "$3,499.00",
         "inStock": true
       },
       "expected": {
-        "title": "Notebook Lenovo IdeaPad 3",
-        "price": "R$ 3.799,00",
+        "title": "Lenovo IdeaPad 3 Laptop",
+        "price": "$3,799.00",
         "inStock": true
       }
     },
     {
       "id": "TC003",
-      "description": "Identificação de nome incorreto",
+      "description": "Incorrect title identification",
       "input": {
-        "title": "Notebook Lenovo IdeaPad 3",
-        "price": "R$ 3.499,00",
+        "title": "Lenovo IdeaPad 3 Laptop",
+        "price": "$3,499.00",
         "inStock": true
       },
       "expected": {
-        "title": "Notebook Lenovo IdeaPad 5",
-        "price": "R$ 3.499,00",
+        "title": "Lenovo IdeaPad 5 Laptop",
+        "price": "$3,499.00",
         "inStock": true
       }
     },
     {
       "id": "TC004",
-      "description": "Identificação de disponibilidade incorreta",
+      "description": "Incorrect availability identification",
       "input": {
-        "title": "Notebook Lenovo IdeaPad 3",
-        "price": "R$ 3.499,00",
+        "title": "Lenovo IdeaPad 3 Laptop",
+        "price": "$3,499.00",
         "inStock": true
       },
       "expected": {
-        "title": "Notebook Lenovo IdeaPad 3",
-        "price": "R$ 3.499,00",
+        "title": "Lenovo IdeaPad 3 Laptop",
+        "price": "$3,499.00",
         "inStock": false
       }
     },
     {
       "id": "TC005",
-      "description": "Identificação de informações ausentes",
+      "description": "Missing information identification",
       "input": {
         "title": "",
         "price": "",
         "inStock": false
       },
       "expected": {
-        "title": "Notebook Lenovo IdeaPad 3",
-        "price": "R$ 3.499,00",
+        "title": "Lenovo IdeaPad 3 Laptop",
+        "price": "$3,499.00",
         "inStock": true
       }
     }

@@ -13,12 +13,12 @@ const productSchema = z.object({
 });
 
 async function extractProduct(): Promise<void> {
-  console.log('Iniciando extração de produto com IA...');
+  console.log('Starting AI product extraction...');
 
   const productDescription = `
-    Produto: Notebook Lenovo IdeaPad 3
-    Preço: R$ 3.499,00
-    Disponibilidade: Em estoque
+    Product: Lenovo IdeaPad 3 Laptop
+    Price: $3,499.00
+    Availability: In stock
   `;
 
   const result = await generateText({
@@ -29,33 +29,33 @@ async function extractProduct(): Promise<void> {
     }),
 
     prompt: `
-      Extraia as informações do produto abaixo.
+      Extract the product information below.
 
-      Retorne:
-      - title: nome do produto
-      - price: preço apresentado
-      - inStock: disponibilidade como boolean
-      - confidenceScore: confiança da extração entre 0 e 1
+      Return:
+      - title: product name
+      - price: displayed price
+      - inStock: availability as a boolean
+      - confidenceScore: extraction confidence between 0 and 1
 
-      Não invente informações.
+      Do not invent information.
 
-      Dados:
+      Data:
       ${productDescription}
     `,
 
     abortSignal: AbortSignal.timeout(90000),
   });
 
-  console.log('\nProduto extraído:');
+  console.log('\nExtracted product:');
   console.log(JSON.stringify(result.output, null, 2));
 
-  console.log('\nConsumo de tokens:');
+  console.log('\nToken usage:');
   console.log(result.usage);
 
-  console.log('\nExtração concluída com sucesso!');
+  console.log('\nExtraction completed successfully!');
 }
 
 extractProduct().catch((error: unknown) => {
-  console.error('Erro na extração:', error);
+  console.error('Extraction error:', error);
   process.exitCode = 1;
 });

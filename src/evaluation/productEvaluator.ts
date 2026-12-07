@@ -29,19 +29,19 @@ export function evaluateProduct(
 
   if (differences.title) {
     errors.push(
-      `Título incorreto: esperado "${expected.title}", recebido "${actual.title}"`
+      `Incorrect title: expected "${expected.title}", received "${actual.title}"`
     );
   }
 
   if (differences.price) {
     errors.push(
-      `Preço incorreto: esperado "${expected.price}", recebido "${actual.price}"`
+      `Incorrect price: expected "${expected.price}", received "${actual.price}"`
     );
   }
 
   if (differences.inStock) {
     errors.push(
-      `Disponibilidade incorreta: esperado "${expected.inStock}", recebido "${actual.inStock}"`
+      `Incorrect availability: expected "${expected.inStock}", received "${actual.inStock}"`
     );
   }
 
