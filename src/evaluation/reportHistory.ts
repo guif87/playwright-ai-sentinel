@@ -2,7 +2,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-
 export type HistoricalReport = {
   generatedAt: string;
   model: string;
@@ -31,11 +30,24 @@ export type HistoricalReport = {
   };
 };
 
+export async function getReportHistory(
+  reportsDirectory: string = resolve('reports')
+): Promise<HistoricalReport[]> {
+  let files: string[];
 
-export async function getReportHistory(): Promise<HistoricalReport[]> {
-  const reportsDirectory = resolve('reports');
+  try {
+    files = await readdir(reportsDirectory);
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      'code' in error &&
+      error.code === 'ENOENT'
+    ) {
+      return [];
+    }
 
-  const files = await readdir(reportsDirectory);
+    throw error;
+  }
 
   const historyFiles = files.filter(
     (file) =>

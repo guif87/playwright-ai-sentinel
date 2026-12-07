@@ -163,6 +163,81 @@
       font-size: 12px;
     }
 
+
+    .environment-section {
+      margin-bottom: 24px;
+    }
+
+    .environment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .environment-card {
+      background: #151d31;
+      border: 1px solid #27334b;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .environment-card h2 {
+      margin-bottom: 8px;
+    }
+
+    .environment-meta {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .environment-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .environment-metric {
+      padding: 12px;
+      background: #0b1020;
+      border: 1px solid #27334b;
+      border-radius: 10px;
+    }
+
+    .environment-metric .card-label {
+      font-size: 12px;
+    }
+
+    .environment-metric .card-value {
+      font-size: 24px;
+      margin-top: 7px;
+    }
+
+    .environment-comparison {
+      margin-bottom: 24px;
+    }
+
+    .environment-comparison table th,
+    .environment-comparison table td {
+      white-space: nowrap;
+    }
+
+    .section-kicker {
+      color: #60a5fa;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    @media (max-width: 850px) {
+      .environment-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 850px) {
       body {
         padding: 18px;
@@ -204,6 +279,86 @@
       <span class="status">● Local dashboard</span>
     </header>
 
+
+    <section class="environment-section">
+      <p class="section-kicker">Environment overview</p>
+      <div class="environment-grid">
+        <article class="environment-card">
+          <h2>Local Fixture</h2>
+          <div class="environment-meta" id="localEnvironmentMeta">Loading local execution data...</div>
+          <div class="environment-metrics">
+            <div class="environment-metric">
+              <div class="card-label">Accuracy</div>
+              <div class="card-value" id="localAccuracy">--</div>
+            </div>
+            <div class="environment-metric">
+              <div class="card-label">Pass Rate</div>
+              <div class="card-value" id="localPassRate">--</div>
+            </div>
+            <div class="environment-metric">
+              <div class="card-label">Field Error Rate</div>
+              <div class="card-value" id="localErrorRate">--</div>
+            </div>
+            <div class="environment-metric">
+              <div class="card-label">Total Tokens</div>
+              <div class="card-value" id="localTokens">--</div>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <span>Quality Gate</span>
+            <strong id="localQualityGate">--</strong>
+          </div>
+        </article>
+
+        <article class="environment-card">
+          <h2>External Store</h2>
+          <div class="environment-meta" id="externalEnvironmentMeta">Loading external execution data...</div>
+          <div class="environment-metrics">
+            <div class="environment-metric">
+              <div class="card-label">Accuracy</div>
+              <div class="card-value" id="externalAccuracy">--</div>
+            </div>
+            <div class="environment-metric">
+              <div class="card-label">Pass Rate</div>
+              <div class="card-value" id="externalPassRate">--</div>
+            </div>
+            <div class="environment-metric">
+              <div class="card-label">Field Error Rate</div>
+              <div class="card-value" id="externalErrorRate">--</div>
+            </div>
+            <div class="environment-metric">
+              <div class="card-label">Total Tokens</div>
+              <div class="card-value" id="externalTokens">--</div>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <span>Quality Gate</span>
+            <strong id="externalQualityGate">--</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel environment-comparison">
+      <h2>Environment Comparison</h2>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Local Fixture</th>
+              <th>External Store</th>
+              <th>Difference (External - Local)</th>
+            </tr>
+          </thead>
+          <tbody id="environmentComparison">
+            <tr><td colspan="4">Loading environment comparison...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="section-kicker">Local Fixture — detailed metrics</p>
     <section class="grid">
       <article class="card">
         <div class="card-label">Accuracy</div>
@@ -268,7 +423,7 @@
     </section>
 
     <section class="panel">
-      <h2>Execution History</h2>
+      <h2>Local Fixture — Execution History</h2>
 
       <div style="overflow-x: auto">
         <table>
@@ -286,6 +441,28 @@
             <tr>
               <td colspan="6">Loading history...</td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <section class="panel" style="margin-top: 24px;">
+      <h2>External Store — Execution History</h2>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Model</th>
+              <th>Accuracy</th>
+              <th>Pass Rate</th>
+              <th>Tokens</th>
+              <th>Quality Gate</th>
+            </tr>
+          </thead>
+          <tbody id="externalHistory">
+            <tr><td colspan="6">Loading external history...</td></tr>
           </tbody>
         </table>
       </div>
@@ -407,6 +584,97 @@
       `;
     }
 
+
+    function renderEnvironmentSummary(environment, prefix, label) {
+      const history = environment?.history ?? [];
+      const latest = environment?.latest ?? history[history.length - 1] ?? null;
+      const meta = document.getElementById(`${prefix}EnvironmentMeta`);
+
+      if (!latest) {
+        meta.textContent = 'No executions found.';
+        ['Accuracy', 'PassRate', 'ErrorRate', 'Tokens', 'QualityGate'].forEach((suffix) => {
+          const element = document.getElementById(`${prefix}${suffix}`);
+          element.textContent = 'N/A';
+          element.className = 'card-value';
+        });
+        return;
+      }
+
+      const metrics = latest.metrics ?? {};
+      const gate = latest.qualityGate;
+      meta.textContent = `${environment.totalExecutions ?? history.length} execution(s) · Latest: ${formatDate(latest.generatedAt)}`;
+
+      document.getElementById(`${prefix}Accuracy`).textContent =
+        typeof metrics.accuracy === 'number' ? formatPercent(metrics.accuracy) : 'N/A';
+      document.getElementById(`${prefix}PassRate`).textContent =
+        typeof metrics.passRate === 'number' ? formatPercent(metrics.passRate) : 'N/A';
+      document.getElementById(`${prefix}ErrorRate`).textContent =
+        typeof metrics.fieldErrorRate === 'number' ? formatPercent(metrics.fieldErrorRate) : 'N/A';
+      document.getElementById(`${prefix}Tokens`).textContent =
+        latest.tokenUsage?.totalTokens ?? 'N/A';
+
+      const gateElement = document.getElementById(`${prefix}QualityGate`);
+      gateElement.textContent = gate?.status ?? 'N/A';
+      gateElement.className = gate ? (gate.passed ? 'green' : 'red') : '';
+    }
+
+    function renderEnvironmentComparison(localEnvironment, externalEnvironment) {
+      const container = document.getElementById('environmentComparison');
+      const local = localEnvironment?.latest ?? localEnvironment?.history?.at(-1);
+      const external = externalEnvironment?.latest ?? externalEnvironment?.history?.at(-1);
+
+      if (!local || !external) {
+        container.innerHTML = '<tr><td colspan="4">Both environments need at least one execution for comparison.</td></tr>';
+        return;
+      }
+
+      const metrics = [
+        ['Accuracy', local.metrics.accuracy, external.metrics.accuracy, '%'],
+        ['Pass Rate', local.metrics.passRate, external.metrics.passRate, '%'],
+        ['Field Error Rate', local.metrics.fieldErrorRate, external.metrics.fieldErrorRate, '%'],
+        ['Total Tokens', local.tokenUsage?.totalTokens ?? 0, external.tokenUsage?.totalTokens ?? 0, ''],
+      ];
+
+      container.innerHTML = metrics.map(([name, localValue, externalValue, suffix]) => {
+        const difference = Number(externalValue) - Number(localValue);
+        const formattedDifference = `${difference > 0 ? '+' : ''}${difference.toFixed(2)}${suffix}`;
+        return `
+          <tr>
+            <td>${name}</td>
+            <td>${suffix ? formatPercent(Number(localValue)) : Number(localValue).toLocaleString('en-US')}</td>
+            <td>${suffix ? formatPercent(Number(externalValue)) : Number(externalValue).toLocaleString('en-US')}</td>
+            <td>${formattedDifference}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderExternalHistory(history) {
+      const container = document.getElementById('externalHistory');
+
+      if (!history || history.length === 0) {
+        container.innerHTML = '<tr><td colspan="6">No external executions found.</td></tr>';
+        return;
+      }
+
+      container.innerHTML = history.slice().reverse().map((report) => {
+        const gate = report.qualityGate;
+        const gateStatus = gate?.status ?? 'N/A';
+        const gateClass = gate ? (gate.passed ? 'green' : 'red') : '';
+
+        return `
+          <tr>
+            <td>${formatDate(report.generatedAt)}</td>
+            <td>${report.model}</td>
+            <td>${formatPercent(report.metrics.accuracy)}</td>
+            <td>${formatPercent(report.metrics.passRate)}</td>
+            <td>${report.tokenUsage?.totalTokens ?? 'N/A'}</td>
+            <td><strong class="${gateClass}">${gateStatus}</strong></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     async function loadDashboard() {
       const chart = document.getElementById('chart');
       const updatedAt = document.getElementById('updatedAt');
@@ -449,7 +717,22 @@
           );
         }
 
-        const history = data.history;
+        const environments = data.environments ?? {
+          local: {
+            totalExecutions: data.history.length,
+            history: data.history,
+            latest: data.history[data.history.length - 1],
+            comparison: data.comparison,
+          },
+          external: { totalExecutions: 0, history: [], latest: null, comparison: null },
+        };
+
+        renderEnvironmentSummary(environments.local, 'local', 'Local Fixture');
+        renderEnvironmentSummary(environments.external, 'external', 'External Store');
+        renderEnvironmentComparison(environments.local, environments.external);
+        renderExternalHistory(environments.external.history ?? []);
+
+        const history = environments.local.history ?? data.history;
         const latest = history[history.length - 1];
 
         if (!latest.metrics || !latest.tokenUsage) {

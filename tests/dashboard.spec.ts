@@ -15,7 +15,10 @@ test.describe('AI Quality Sentinel Dashboard', () => {
   });
 
   test('should display the six history columns', async ({ page }) => {
-    const headers = page.locator('table thead th');
+    const headers = page
+      .locator('table')
+      .filter({ has: page.locator('#history') })
+      .locator('thead th');
 
     await expect(headers).toHaveCount(6);
     await expect(headers.last()).toHaveText('Quality Gate');
