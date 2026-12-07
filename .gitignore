@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+
+# Reports and generated data
+reports/
+dashboard/data.json
+
+# Playwright
+test-results/
+playwright-report/
+
+# macOS
+.DS_Store

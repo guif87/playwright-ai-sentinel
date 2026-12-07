@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quality Sentinel</title>
+
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #e5e7eb;
+      background: #0b1020;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .subtitle, .muted {
+      color: #94a3b8;
+    }
+
+    .status {
+      color: #86efac;
+      background: #14532d55;
+      border: 1px solid #166534;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card, .panel {
+      background: #151d31;
+      border: 1px solid #27334b;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card-label {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .card-value {
+      font-size: 32px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .green {
+      color: #4ade80;
+    }
+
+    .red {
+      color: #f87171;
+    }
+
+    .panels {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 20px;
+    }
+
+    #chart {
+      width: 100%;
+      min-height: 230px;
+    }
+
+    .chart-grid {
+      stroke: #334155;
+      stroke-dasharray: 4 4;
+    }
+
+    .chart-line {
+      fill: none;
+      stroke: #60a5fa;
+      stroke-width: 3;
+    }
+
+    .chart-point {
+      fill: #60a5fa;
+    }
+
+    .chart-label {
+      fill: #94a3b8;
+      font-size: 11px;
+    }
+
+    .comparison-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #27334b;
+      font-size: 14px;
+    }
+
+    .comparison-item:last-child {
+      border-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 14px 10px;
+      text-align: left;
+      border-bottom: 1px solid #27334b;
+    }
+
+    th {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .empty {
+      color: #94a3b8;
+      padding: 20px 0;
+    }
+
+    footer {
+      margin-top: 24px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      body {
+        padding: 18px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .panels {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>AI Quality Sentinel</h1>
+        <p class="subtitle">Monitoramento da qualidade das extrações com IA</p>
+      </div>
+      <span class="status">● Dashboard local</span>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-label">Accuracy</div>
+        <div class="card-value" id="accuracy">--</div>
+      </article>
+
+      <article class="card">
+        <div class="card-label">Pass Rate</div>
+        <div class="card-value" id="passRate">--</div>
+      </article>
+
+      <article class="card">
+        <div class="card-label">Field Error Rate</div>
+        <div class="card-value" id="errorRate">--</div>
+      </article>
+
+      <article class="card">
+        <div class="card-label">Total de Tokens</div>
+        <div class="card-value" id="tokens">--</div>
+      </article>
+
+      <article class="card">
+        <div class="card-label">Quality Gate</div>
+        <div class="card-value" id="qualityGate">--</div>
+        <div class="card-label" id="qualityGateDescription">
+          Aguardando avaliação
+        </div>
+      </article>
+    </section>
+
+    <section class="panels">
+      <article class="panel">
+        <h2>Evolução da Accuracy</h2>
+        <div id="chart" class="empty">Carregando gráfico...</div>
+      </article>
+
+      <article class="panel">
+        <h2>Comparação entre execuções</h2>
+        <div id="comparison" class="empty">Carregando comparação...</div>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-bottom: 24px;">
+      <h2>Quality Gate Checks</h2>
+
+      <div class="comparison-item">
+        <span>Accuracy ≥ 95%</span>
+        <strong id="gateAccuracy">--</strong>
+      </div>
+
+      <div class="comparison-item">
+        <span>Pass Rate ≥ 95%</span>
+        <strong id="gatePassRate">--</strong>
+      </div>
+
+      <div class="comparison-item">
+        <span>Field Error Rate ≤ 5%</span>
+        <strong id="gateErrorRate">--</strong>
+      </div>
+
+      <div id="gateFailures"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Histórico de execuções</h2>
+
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Modelo</th>
+              <th>Accuracy</th>
+              <th>Pass Rate</th>
+              <th>Tokens</th>
+              <th>Quality Gate</th>
+            </tr>
+          </thead>
+          <tbody id="history">
+            <tr>
+              <td colspan="6">Carregando histórico...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer id="updatedAt">Carregando dados...</footer>
+  </main>
+
+  <script>
+    const formatPercent = (value) => `${value.toFixed(2)}%`;
+
+    const formatDate = (value) =>
+      new Date(value).toLocaleString('pt-BR');
+
+    function renderChart(history) {
+      const container = document.getElementById('chart');
+
+      if (history.length === 0) {
+        container.textContent = 'Nenhuma execução encontrada.';
+        return;
+      }
+
+      const width = 650;
+      const height = 220;
+      const left = 42;
+      const right = 15;
+      const top = 15;
+      const bottom = 35;
+
+      const plotWidth = width - left - right;
+      const plotHeight = height - top - bottom;
+
+      const points = history.map((report, index) => {
+        const x = history.length === 1
+          ? left + plotWidth / 2
+          : left + (index / (history.length - 1)) * plotWidth;
+
+        const accuracy = report.metrics.accuracy;
+        const y = top + ((100 - accuracy) / 100) * plotHeight;
+
+        return { x, y, accuracy };
+      });
+
+      const line = points
+        .map((point, index) =>
+          `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`
+        )
+        .join(' ');
+
+      const horizontalLines = [0, 50, 100].map((value) => {
+        const y = top + ((100 - value) / 100) * plotHeight;
+
+        return `
+          <line x1="${left}" y1="${y}" x2="${width - right}"
+            y2="${y}" class="chart-grid" />
+          <text x="5" y="${y + 4}" class="chart-label">${value}%</text>
+        `;
+      }).join('');
+
+      const circles = points.map((point) => `
+        <circle cx="${point.x}" cy="${point.y}" r="5"
+          class="chart-point">
+          <title>${point.accuracy.toFixed(2)}%</title>
+        </circle>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" role="img"
+          aria-label="Gráfico de evolução da accuracy">
+          ${horizontalLines}
+          <path d="${line}" class="chart-line" />
+          ${circles}
+          <text x="${left}" y="${height - 8}"
+            class="chart-label">Mais antigas</text>
+          <text x="${width - right}" y="${height - 8}"
+            text-anchor="end" class="chart-label">Mais recentes</text>
+        </svg>
+      `;
+    }
+
+    function renderComparison(comparison) {
+      const container = document.getElementById('comparison');
+
+      if (!comparison) {
+        container.textContent =
+          'São necessárias pelo menos duas execuções para comparar.';
+        return;
+      }
+
+      const rows = comparison.comparisons.map((item) => {
+        const color = item.status === 'improvement'
+          ? 'green'
+          : item.status === 'regression'
+            ? 'red'
+            : '';
+
+        return `
+          <div class="comparison-item">
+            <span>${item.metric}</span>
+            <strong class="${color}">${item.status.toUpperCase()}</strong>
+          </div>
+        `;
+      }).join('');
+
+      const tokenTrend = comparison.tokenUsage.trend
+        .replaceAll('_', ' ')
+        .toUpperCase();
+
+      container.innerHTML = `
+        ${rows}
+        <div class="comparison-item">
+          <span>Consumo de tokens</span>
+          <strong>${tokenTrend}</strong>
+        </div>
+        <p class="muted">
+          ${comparison.tokenUsage.previousValue} →
+          ${comparison.tokenUsage.currentValue} tokens
+        </p>
+      `;
+    }
+
+    async function loadDashboard() {
+      const chart = document.getElementById('chart');
+      const updatedAt = document.getElementById('updatedAt');
+
+      function showDashboardError(message) {
+        let errorElement = document.getElementById('dashboardError');
+
+        if (!errorElement) {
+          errorElement = document.createElement('div');
+          errorElement.id = 'dashboardError';
+          errorElement.className = 'red';
+          errorElement.setAttribute('role', 'alert');
+          errorElement.style.padding = '12px';
+          errorElement.style.marginBottom = '12px';
+          errorElement.style.border = '1px solid currentColor';
+          errorElement.style.borderRadius = '8px';
+          chart.parentNode.insertBefore(errorElement, chart);
+        }
+
+        errorElement.textContent = `⚠ ${message}`;
+        errorElement.style.display = 'block';
+      }
+
+      try {
+        const response = await fetch(`./data.json?t=${Date.now()}`, {
+          cache: 'no-store',
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Erro HTTP ${response.status}: não foi possível carregar data.json.`
+          );
+        }
+
+        const data = await response.json();
+
+        if (!data || !Array.isArray(data.history) || data.history.length === 0) {
+          throw new Error(
+            'O arquivo data.json não contém um histórico válido.'
+          );
+        }
+
+        const history = data.history;
+        const latest = history[history.length - 1];
+
+        if (!latest.metrics || !latest.tokenUsage) {
+          throw new Error(
+            'Os dados da última execução estão incompletos.'
+          );
+        }
+
+        const metrics = latest.metrics;
+        const gate = latest.qualityGate;
+
+        // Remove o aviso anterior quando uma atualização é bem-sucedida.
+        const previousError = document.getElementById('dashboardError');
+
+        if (previousError) {
+          previousError.remove();
+        }
+
+        // Quality Gate
+        const gateElement = document.getElementById('qualityGate');
+        const gateDescription = document.getElementById(
+          'qualityGateDescription'
+        );
+
+        if (gate) {
+          gateElement.textContent = gate.status;
+          gateElement.className = gate.passed
+            ? 'card-value green'
+            : 'card-value red';
+
+          gateDescription.textContent = gate.passed
+            ? 'Todos os critérios atendidos'
+            : `${gate.failures.length} critério(s) não atendido(s)`;
+
+          const checks = [
+            ['gateAccuracy', gate.checks.accuracy],
+            ['gatePassRate', gate.checks.passRate],
+            ['gateErrorRate', gate.checks.fieldErrorRate],
+          ];
+
+          checks.forEach(([id, passed]) => {
+            const element = document.getElementById(id);
+            element.textContent = passed ? 'PASS' : 'FAIL';
+            element.className = passed ? 'green' : 'red';
+          });
+
+          document.getElementById('gateFailures').innerHTML =
+            gate.failures.map((failure) =>
+              `<p class="red">⚠ ${failure}</p>`
+            ).join('');
+        } else {
+          gateElement.textContent = 'N/D';
+          gateDescription.textContent =
+            'Esta execução não possui Quality Gate registrado';
+
+          ['gateAccuracy', 'gatePassRate', 'gateErrorRate']
+            .forEach((id) => {
+              document.getElementById(id).textContent = 'N/D';
+            });
+
+          document.getElementById('gateFailures').textContent = '';
+        }
+
+        document.getElementById('accuracy').textContent =
+          formatPercent(metrics.accuracy);
+
+        document.getElementById('passRate').textContent =
+          formatPercent(metrics.passRate);
+
+        document.getElementById('errorRate').textContent =
+          formatPercent(metrics.fieldErrorRate);
+
+        document.getElementById('tokens').textContent =
+          latest.tokenUsage.totalTokens ?? 'N/D';
+
+        renderChart(history);
+        renderComparison(data.comparison);
+
+        document.getElementById('history').innerHTML =
+          history.slice().reverse().map((report) => {
+            const reportGate = report.qualityGate;
+            const gateStatus = reportGate?.status ?? 'N/D';
+            const gateClass = reportGate
+              ? (reportGate.passed ? 'green' : 'red')
+              : '';
+
+            return `
+              <tr>
+                <td>${formatDate(report.generatedAt)}</td>
+                <td>${report.model}</td>
+                <td>${formatPercent(report.metrics.accuracy)}</td>
+                <td>${formatPercent(report.metrics.passRate)}</td>
+                <td>${report.tokenUsage.totalTokens ?? 'N/D'}</td>
+                <td>
+                  <strong class="${gateClass}">${gateStatus}</strong>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+        updatedAt.textContent =
+          `Dados gerados em ${formatDate(data.generatedAt)}`;
+
+      } catch (error) {
+        console.error('Erro ao carregar dashboard:', error);
+
+        const message = error instanceof SyntaxError
+          ? 'O arquivo data.json contém um JSON inválido.'
+          : error.message ||
+            'Ocorreu um erro inesperado ao carregar os dados.';
+
+        showDashboardError(message);
+        chart.textContent = 'Não foi possível apresentar o gráfico.';
+        updatedAt.textContent = 'Falha ao atualizar os dados.';
+      }
+    }
+
+    // Primeira atualização ao abrir o dashboard
+    loadDashboard();
+
+    // Atualização automática a cada 5 segundos
+    setInterval(() => {
+      loadDashboard();
+    }, 5000);
+  </script>
+</body>
+</html>
+~/work/playwright-ai-sentinel >

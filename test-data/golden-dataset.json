@@ -1,0 +1,77 @@
+
+{
+  "datasetName": "Playwright AI Sentinel - Product Extraction",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "TC001",
+      "description": "Extração correta de produto",
+      "input": {
+        "title": "Notebook Lenovo IdeaPad 3",
+        "price": "R$ 3.499,00",
+        "inStock": true
+      },
+      "expected": {
+        "title": "Notebook Lenovo IdeaPad 3",
+        "price": "R$ 3.499,00",
+        "inStock": true
+      }
+    },
+    {
+      "id": "TC002",
+      "description": "Identificação de preço incorreto",
+      "input": {
+        "title": "Notebook Lenovo IdeaPad 3",
+        "price": "R$ 3.499,00",
+        "inStock": true
+      },
+      "expected": {
+        "title": "Notebook Lenovo IdeaPad 3",
+        "price": "R$ 3.799,00",
+        "inStock": true
+      }
+    },
+    {
+      "id": "TC003",
+      "description": "Identificação de nome incorreto",
+      "input": {
+        "title": "Notebook Lenovo IdeaPad 3",
+        "price": "R$ 3.499,00",
+        "inStock": true
+      },
+      "expected": {
+        "title": "Notebook Lenovo IdeaPad 5",
+        "price": "R$ 3.499,00",
+        "inStock": true
+      }
+    },
+    {
+      "id": "TC004",
+      "description": "Identificação de disponibilidade incorreta",
+      "input": {
+        "title": "Notebook Lenovo IdeaPad 3",
+        "price": "R$ 3.499,00",
+        "inStock": true
+      },
+      "expected": {
+        "title": "Notebook Lenovo IdeaPad 3",
+        "price": "R$ 3.499,00",
+        "inStock": false
+      }
+    },
+    {
+      "id": "TC005",
+      "description": "Identificação de informações ausentes",
+      "input": {
+        "title": "",
+        "price": "",
+        "inStock": false
+      },
+      "expected": {
+        "title": "Notebook Lenovo IdeaPad 3",
+        "price": "R$ 3.499,00",
+        "inStock": true
+      }
+    }
+  ]
+}
