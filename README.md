@@ -170,6 +170,10 @@ This experiment demonstrates how the evaluation architecture can be reused beyon
 
 The project includes an interactive dashboard that presents execution quality and historical results.
 
+### Dashboard Preview
+
+![AI Quality Sentinel Dashboard](docs/dashboard-overview.png)
+
 It separates the two execution environments:
 
 - **Local Fixture**
