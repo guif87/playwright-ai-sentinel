@@ -2,7 +2,7 @@
 
 ![GitHub Actions](https://github.com/guif87/playwright-ai-sentinel/actions/workflows/ci.yml/badge.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue)
-![Playwright](https://img.shields.io/badge/Playwright-Testing-green)
+![Playwright](https://img.shields.io/badge/Playwright-Automation-2EAD33?logo=playwright&logoColor=white)
 ![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2)
 
 **AI Quality Engineering | Playwright | TypeScript | Google Gemini | CI/CD**
