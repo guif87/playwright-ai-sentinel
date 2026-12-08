@@ -211,6 +211,40 @@ Additional extracted attributes are also checked against expected values.
 
 This experiment demonstrates how the evaluation architecture can be reused beyond a controlled local HTML fixture.
 
+## Execution Results
+
+The following results were observed in the latest dashboard snapshot:
+
+### Local Fixture
+
+| Metric           |   Result |
+| ---------------- | -------: |
+| Executions       |        6 |
+| Accuracy         |     100% |
+| Pass Rate        |     100% |
+| Field Error Rate |       0% |
+| Total Tokens     |      621 |
+| Quality Gate     | APPROVED |
+
+### External Store
+
+| Metric           |   Result |
+| ---------------- | -------: |
+| Executions       |        3 |
+| Accuracy         |     100% |
+| Pass Rate        |     100% |
+| Field Error Rate |       0% |
+| Total Tokens     |      637 |
+| Quality Gate     | APPROVED |
+
+### Results Analysis
+
+Both execution environments achieved the configured Quality Gate acceptance criteria in the displayed snapshot.
+
+These results demonstrate how the project measures AI extraction quality across controlled and external web environments.
+
+The metrics represent observed executions and may change as new evaluations are performed.
+
 ## Dashboard
 
 The project includes an interactive dashboard that presents execution quality and historical results.
