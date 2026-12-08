@@ -93,6 +93,51 @@ The extracted information is evaluated against expected values, metrics are calc
 
 ## Architecture
 
+### AI Quality Workflow
+
+The following diagram illustrates the end-to-end AI extraction and quality evaluation process.
+
+```mermaid
+flowchart TD
+    A["Product Data Sources"] --> B["Playwright Browser Automation"]
+
+    A1["Local HTML Fixture"] --> A
+    A2["External Store"] --> A
+
+    B --> C["Page Content Extraction"]
+    C --> D["Google Gemini"]
+    D --> E["Structured AI Response"]
+
+    E --> F["Product Evaluator"]
+    G["Golden Dataset / Ground Truth"] --> F
+
+    F --> H["Quality Metrics"]
+    H --> I["Quality Gate"]
+
+    I --> J{"Quality Decision"}
+    J -->|APPROVED| K["Execution Report"]
+    J -->|REJECTED| K
+
+    K --> L["Report History"]
+    L --> M["Dashboard"]
+    L --> N["Regression Comparison"]
+
+    O["GitHub Actions CI"] --> P["TypeScript Validation"]
+    O --> Q["Playwright Automated Tests"]
+```
+
+### Quality Engineering Components
+
+- **Playwright:** browser automation and page content extraction.
+- **Google Gemini:** AI-powered structured data extraction.
+- **Golden Dataset:** expected values used as the evaluation reference.
+- **Product Evaluator:** identifies incorrect or missing fields.
+- **Quality Metrics:** calculates Accuracy, Pass Rate, and Field Error Rate.
+- **Quality Gate:** determines whether execution meets acceptance thresholds.
+- **Execution Reports:** preserve results for history and comparison.
+- **Dashboard:** provides visibility into execution quality and trends.
+- **GitHub Actions:** automatically validates TypeScript and executes the test suite.
+
 ```text
 playwright-ai-sentinel/
 ├── .github/
