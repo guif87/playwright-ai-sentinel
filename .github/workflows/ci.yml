@@ -1,0 +1,52 @@
+name: Playwright AI Sentinel CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-check:
+    name: TypeScript and Playwright Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run TypeScript validation
+        run: npm run typecheck
+
+      - name: Start dashboard server
+        run: |
+          python3 -m http.server 8000 --directory dashboard > /tmp/dashboard.log 2>&1 &
+          for i in {1..10}; do
+            if curl -fsS http://localhost:8000/ > /dev/null; then
+              echo "Dashboard server is ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Dashboard server failed to start"
+          cat /tmp/dashboard.log
+          exit 1
+
+      - name: Run automated tests
+        run: npm test
