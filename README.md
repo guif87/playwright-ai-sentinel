@@ -1,5 +1,10 @@
 # Playwright AI Sentinel
 
+![GitHub Actions](https://github.com/guif87/playwright-ai-sentinel/actions/workflows/ci.yml/badge.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue)
+![Playwright](https://img.shields.io/badge/Playwright-Testing-green)
+![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2)
+
 **AI Quality Engineering | Playwright | TypeScript | Google Gemini | CI/CD**
 
 Playwright AI Sentinel is an AI Quality Engineering project designed to evaluate, measure, and monitor the reliability of AI-powered browser automation and structured data extraction.
