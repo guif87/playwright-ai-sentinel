@@ -7,6 +7,17 @@
 
 **AI Quality Engineering | Playwright | TypeScript | Google Gemini | CI/CD**
 
+## Project Highlights
+
+- **34 automated tests passing** with Playwright.
+- **2 execution environments:** Local Fixture and External Store.
+- **AI extraction evaluation** using a Golden Dataset.
+- **Quality Gate** with configurable acceptance thresholds.
+- **Automated quality metrics:** Accuracy, Pass Rate, and Field Error Rate.
+- **Execution history and regression comparison** across runs.
+- **Interactive dashboard** for monitoring AI extraction quality.
+- **GitHub Actions CI** for automated TypeScript validation and test execution.
+
 Playwright AI Sentinel is an AI Quality Engineering project designed to evaluate, measure, and monitor the reliability of AI-powered browser automation and structured data extraction.
 
 The project combines Playwright, TypeScript, Google Gemini, deterministic evaluation, quality metrics, automated reporting, and a dashboard to make AI extraction quality measurable and observable.
