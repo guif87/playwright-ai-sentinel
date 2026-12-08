@@ -18,6 +18,35 @@
 - **Interactive dashboard** for monitoring AI extraction quality.
 - **GitHub Actions CI** for automated TypeScript validation and test execution.
 
+## Test Strategy & Coverage
+
+The automated test suite contains **34 tests** organized around the project's main quality engineering responsibilities.
+
+| Test Suite         |  Tests | Coverage                                                              |
+| ------------------ | -----: | --------------------------------------------------------------------- |
+| AI Quality         |      1 | Identifies incorrect AI-generated information                         |
+| Dashboard          |      6 | Dashboard rendering, metrics, Quality Gate status, and error handling |
+| Golden Dataset     |      5 | Correct, incorrect, and missing product information scenarios         |
+| Playwright Basics  |      1 | Browser navigation and page interaction                               |
+| Product Evaluator  |      6 | Field-level validation and extraction robustness                      |
+| Product Extraction |      1 | Product data extraction from the local HTML fixture                   |
+| Quality Gate       |      5 | Approval and rejection based on acceptance thresholds                 |
+| Quality Metrics    |      2 | Accuracy, Pass Rate, and Field Error Rate calculations                |
+| Report Comparator  |      5 | Improvement, regression, stability, and mixed results                 |
+| Report History     |      2 | Execution history retrieval and chronological ordering                |
+| **Total**          | **34** | **Automated quality validation**                                      |
+
+### Testing Approach
+
+The project combines different testing approaches:
+
+- **Functional testing:** validates product extraction and browser behavior.
+- **Data-driven testing:** uses Golden Dataset scenarios to validate expected and incorrect outputs.
+- **Unit testing:** validates evaluators, metrics, and Quality Gate rules.
+- **Integration testing:** validates report generation, history, and comparison behavior.
+- **Dashboard testing:** verifies rendering, data handling, and error scenarios.
+- **CI validation:** executes TypeScript checks and the complete Playwright suite through GitHub Actions.
+
 Playwright AI Sentinel is an AI Quality Engineering project designed to evaluate, measure, and monitor the reliability of AI-powered browser automation and structured data extraction.
 
 The project combines Playwright, TypeScript, Google Gemini, deterministic evaluation, quality metrics, automated reporting, and a dashboard to make AI extraction quality measurable and observable.
