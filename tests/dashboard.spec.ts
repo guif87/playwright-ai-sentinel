@@ -1,10 +1,78 @@
 
 import { test, expect } from '@playwright/test';
 
+function createDashboardFixture() {
+  const previousReport = {
+    generatedAt: '2026-01-01T10:00:00.000Z',
+    model: 'gemini-test-model',
+    metrics: {
+      totalProducts: 5,
+      passedProducts: 5,
+      failedProducts: 0,
+      accuracy: 100,
+      passRate: 100,
+      fieldErrorRate: 0,
+    },
+    tokenUsage: {
+      totalTokens: 100,
+    },
+  };
+
+  const latestReport = {
+    ...previousReport,
+    generatedAt: '2026-01-02T10:00:00.000Z',
+    qualityGate: {
+      status: 'APPROVED' as const,
+      passed: true,
+      checks: {
+        accuracy: true,
+        passRate: true,
+        fieldErrorRate: true,
+      },
+      failures: [],
+    },
+    tokenUsage: {
+      totalTokens: 150,
+    },
+  };
+
+  const history = [previousReport, latestReport];
+
+  return {
+    generatedAt: '2026-01-02T10:00:00.000Z',
+    totalExecutions: history.length,
+    history,
+    comparison: null,
+    environments: {
+      local: {
+        totalExecutions: history.length,
+        history,
+        latest: latestReport,
+        comparison: null,
+      },
+      external: {
+        totalExecutions: 0,
+        history: [],
+        latest: null,
+        comparison: null,
+      },
+    },
+  };
+}
+
 test.describe('AI Quality Sentinel Dashboard', () => {
   test.beforeEach(async ({ page }) => {
+    await page.route('**/data.json*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(createDashboardFixture()),
+      });
+    });
+
     await page.goto('http://localhost:8000');
   });
+
 
   test('should load the dashboard', async ({ page }) => {
     await expect(
